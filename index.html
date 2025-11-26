@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tutorial: De página web a App</title>
+  <link rel="stylesheet" href="estilo.css" />
+  <meta name="description" content="Tutorial: crear una página con login, BD, offline, sensores y empaquetado a App." />
+</head>
+<body>
+  <header>
+    <h1>Tutorial: De página web a App móvil</h1>
+    <nav>
+      <a href="#login">Login</a>
+      <a href="#bd">Conectar BD</a>
+      <a href="#offline">Offline</a>
+      <a href="#sensores">Sensores</a>
+      <a href="#notificaciones">Notificaciones</a>
+      <a href="#librerias">Librerías</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#empaquetado">Empaquetado</a>
+      <a href="#distribucion">Distribución</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro">
+      <h2>Objetivo</h2>
+      <p>Crear una página web didáctica que permita login, conecte a una base de datos, funcione offline al empacarla como App y incluya ejemplos de sensores, notificaciones, seguridad y despliegue.</p>
+    </section>
+
+    <section id="login">
+      <h2>1. Login (HTML + validación básica)</h2>
+      <p>Formulario simple con validación en el cliente y persistencia mínima con <code>localStorage</code>. En producción el login debe verificar credenciales en un servidor o proveedor (Firebase, Auth0, etc.).</p>
+
+      <div class="card">
+        <form id="formLogin" class="form">
+          <label>
+            Usuario
+            <input id="usuario" type="text" placeholder="usuario@example.com" required />
+          </label>
+          <label>
+            Contraseña
+            <input id="contrasena" type="password" placeholder="contraseña" required minlength="6" />
+          </label>
+          <button type="submit">Ingresar</button>
+          <p id="loginMsg" class="msg"></p>
+        </form>
+
+        <div id="profile" class="hidden">
+          <h3>Bienvenida, <span id="perfilNombre"></span></h3>
+          <button id="logoutBtn">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <pre><code>// Validación y ejemplo de guardado en localStorage
+// (ver script.js para el código funcional)</code></pre>
+    </section>
+
+    <section id="bd">
+      <h2>2. Conectar una Base de Datos (ejemplo: Firebase Firestore)</h2>
+      <p>Se explica cómo conectar usando Firebase (rápido para prototipos). Reemplaza las claves por las tuyas en el bloque de configuración.</p>
+
+      <ol>
+        <li>Crear proyecto en Firebase console.</li>
+        <li>Agregar app web y copiar config (apiKey, authDomain, projectId...)</li>
+        <li>Incluir SDK (o usar <code>npm</code> en proyectos con bundlers).</li>
+      </ol>
+
+      <pre><code>// Ejemplo (ver script.js):
+// 1) Incluir configuración (PLACEHOLDER)
+// 2) Inicializar Firebase y Firestore
+// 3) Guardar/leer datos de ejemplo</code></pre>
+
+      <p>Si no quieres Firebase puedes usar un backend simple (Node + Express + MySQL/Postgres) o alternativas como Supabase.</p>
+    </section>
+
+    <section id="offline">
+      <h2>3. Funcionamiento Offline</h2>
+      <p>Usa un <strong>Service Worker</strong> para cachear recursos y que la App funcione sin conexión.</p>
+      <p>El archivo <code>sw.js</code> incluido en este paquete contiene un ejemplo básico de cacheo.</p>
+      <ul>
+        <li>Registrar service worker en <code>script.js</code>.</li>
+        <li>Cachear HTML/CSS/JS/imagenes y responder con cache cuando no haya red.</li>
+      </ul>
+    </section>
+
+    <section id="sensores">
+      <h2>4. Gestión de sensores</h2>
+      <p>En móviles puedes usar APIs web o plugins nativos (al empacar con Capacitor/Cordova). Ejemplos web:</p>
+      <ul>
+        <li><strong>Geolocation API</strong> — obtener ubicación.</li>
+        <li><strong>DeviceOrientation / DeviceMotion</strong> — acelerómetro/giroscopio (permiso necesario en iOS/Android).</li>
+        <li>Sensores nativos extra mediante Capacitor plugins.</li>
+      </ul>
+
+      <pre><code>// Ejemplo de Geolocation y DeviceMotion están en script.js</code></pre>
+    </section>
+
+    <section id="notificaciones">
+      <h2>5. Servicios y notificaciones</h2>
+      <p>Hay dos tipos importantes:</p>
+      <ul>
+        <li>Notificaciones locales: generadas por la app en el dispositivo.</li>
+        <li>Push notifications: requieren servidor / proveedor (Firebase Cloud Messaging).</li>
+      </ul>
+      <p>En la web se usan las APIs <code>Notification</code> y <code>Push</code> (Service Worker + servidor que envíe payload).</p>
+    </section>
+
+    <section id="librerias">
+      <h2>6. Librerías y toolkits para desarrollo móvil</h2>
+      <ul>
+        <li><strong>Capacitor</strong> (Ionic) — fácil para convertir web en app nativa.</li>
+        <li><strong>Apache Cordova</strong> — empacado clásico.</li>
+        <li><strong>React Native</strong>, <strong>Flutter</strong> — frameworks multiplataforma (no solo webwrap).</li>
+        <li>Plugins para sensores, cámara, almacenamiento, etc.</li>
+      </ul>
+    </section>
+
+    <section id="seguridad">
+      <h2>7. Depuración y seguridad</h2>
+      <ul>
+        <li>Usa HTTPS en producción.</li>
+        <li>No guardes credenciales en el cliente (usar backend o proveedores de autenticación).</li>
+        <li>Controla permisos y valida inputs (XSS, inyecciones).</li>
+        <li>Herramientas: DevTools, logging, Sentry para errores.</li>
+      </ul>
+    </section>
+
+    <section id="empaquetado">
+      <h2>8. Herramientas para empaquetado y despliegue</h2>
+      <p>Ejemplo rápido con <strong>Capacitor</strong>:</p>
+      <pre><code>// comandos básicos
+npm install @capacitor/cli @capacitor/core
+npx cap init
+npx cap add android
+npx cap add ios
+npx cap copy
+npx cap open android
+// construir APK desde Android Studio</code></pre>
+      <p>O usar Cordova:</p>
+      <pre><code>npm install -g cordova
+cordova create myapp
+cordova platform add android
+cordova build android</code></pre>
+    </section>
+
+    <section id="distribucion">
+      <h2>9. Plataformas y canales de distribución</h2>
+      <ul>
+        <li>Google Play (Android) — paquetes .apk / .aab, políticas y firma.</li>
+        <li>App Store (iOS) — requiere cuenta Apple Developer, revisión, políticas.</li>
+        <li>Tiendas alternativas o distribución interna (empresa).</li>
+        <li>Pruebas: alpha, beta, cerradas, internas.</li>
+      </ul>
+    </section>
+
+    <section id="referencias">
+      <h2>Referencias y recursos</h2>
+      <ul>
+        <li>Documentación Firebase</li>
+        <li>MDN Web Docs (Service Worker, Geolocation, Notifications)</li>
+        <li>Capacitor & Cordova docs</li>
+      </ul>
+      <p>Control de versiones: usa <code>git</code> y sube a GitHub/GitLab. Mantén un README con pasos para reproducir.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Autor: Denisse y Jonathan — Proyecto: tutorial para convertir web en App</p>
+  </footer>
+
+  <script src="sprit.js"></script>
+
+</body>
+</html>
